@@ -1,0 +1,27 @@
+databases:
+  - name: math-team-db
+    databaseName: mathteam
+    user: mathteam
+    plan: free          # חינמי נמחק אחרי 30 יום ואין גיבויים. לפני נתונים אמיתיים עברו לתוכנית בתשלום.
+
+services:
+  - type: web
+    name: math-team-app
+    runtime: node
+    plan: free          # נרדם אחרי 15 דקות ללא שימוש
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: math-team-db
+          property: connectionString
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: ADMIN_EMAIL        # תמלאו בדשבורד של Render
+        sync: false
+      - key: ADMIN_PASSWORD     # תמלאו בדשבורד של Render (8 תווים לפחות)
+        sync: false
